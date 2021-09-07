@@ -93,3 +93,10 @@ console.log(hello.state); //Expected { name: "State" }
 Pero, ¿Por qué la llave "test" es ignorada y la llave "name" es afectada?
 
 Para responder esta pregunta debemos regresar a la definición de nuestro componente con `createComponent`. Podrás ver que en el objeto de configuración pasamos un parametro `initialState` que tiene una llave "name" con valor "World!!". Desde que definimos así el componente `HelloWorld`, todas las instancias de este tipo tendrán un estado inicial con esa llave y ese valor.
+
+```javascript
+const HelloWorld = Reactive.createComponent({ 
+  template, 
+  initialState: { name: "World!!" } // <- La clave está en esta linea
+});
+```
