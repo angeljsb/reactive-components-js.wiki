@@ -16,8 +16,8 @@ Una plantilla es una función que crea la vista dependiendo del estado actual.
 ```javascript
 const html = Reactive.fromHTML;
 function template(component){
-  const { enabled } = component.state;
-  return html(`<button ${enabled ? "" : "disabled"}>Hola Mundo</button>`);
+  const { name } = component.state;
+  return html(`<div>Hello ${name}</div>`);
 }
 ```
 
@@ -30,15 +30,44 @@ Leyendo el codigo por linea tenemos que:
 Ahora, para crear componentes a partir de esta plantilla, se usa la función Reactive.createComponent de la siguiente manera:
 
 ```javascript
-const ButtonHelloWorld = Reactive.createComponent({ 
+const HelloWorld = Reactive.createComponent({ 
   template, 
-  initialState: { enabled: true }
+  initialState: { name: "World!!" }
 });
 ```
 
-Esto crea una clase "ButtonHelloWorld" con el cual se pueden crear componentes que sigan la plantilla:
+Esto crea una clase "HelloWorld" con el cual se pueden crear componentes que sigan la plantilla:
 
 ```javascript
-const button = new ButtonHelloWorld();
-//button será nuestro componente reactivo!!!
+const hello = new HelloWorld();
+//hello será nuestro componente reactivo!!!
 ```
+
+Por último, solo queda agregar el componente reactivo al DOM:
+
+```javascript
+window.addEventListener("DOMContentLoaded", (e) => {
+  const container = document.getElementById("hello-container");
+  container.appendChild(hello.get());
+})
+```
+
+Suponiendo que hay un elemento del DOM con el id "hello-container", la vista de nuestro componente reactivo aparecerá dentro de ella
+
+## El estado
+
+El estado es, seguramente, la propiedad más importante de un componente reactivo. Es aquella que define cómo se va a ver e incluso cómo se va a comportar.
+
+El estado puede ser accedido a través de la propiedad "state" de los componentes. Siguiendo con el ejemplo anterior, podriamos acceder al estado de nuestro componente
+
+```javascript
+console.log(hello.state);
+// Expected: { name: "World!!" }
+```
+
+Pero la propiedad "state" es inmutable. Por lo cual no podemos cambiarla simplemente asignándole un valor.
+Por ejemplo, el fragmento de código `hello.state = {}` lanza un error.
+
+Entonces, ¿Cómo cambio el estado de mi componente reactivo?
+
+Para eso existe el método `Component.setState(newState)`. Este método recibe un objeto con los nuevos estados. Las llaves que existan en el "state" pero no en el objeto "newState" no serán cambiadas. Del mismo modo, si hay llaves en el objeto newState que no existan en el state, estas serán ignoradas. El método setState solo funciona para cambiar las llaves del state que ya existen, no puede crear nuevas llaves ni borrar existentes.
