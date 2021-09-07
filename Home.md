@@ -71,3 +71,21 @@ Por ejemplo, el fragmento de código `hello.state = {}` lanza un error.
 Entonces, ¿Cómo cambio el estado de mi componente reactivo?
 
 Para eso existe el método `Component.setState(newState)`. Este método recibe un objeto con los nuevos estados. Las llaves que existan en el "state" pero no en el objeto "newState" no serán cambiadas. Del mismo modo, si hay llaves en el objeto newState que no existan en el state, estas serán ignoradas. El método setState solo funciona para cambiar las llaves del state que ya existen, no puede crear nuevas llaves ni borrar existentes.
+
+En nuestro ejemplo se puede cambiar el estado de la siguiente manera.
+
+```javascript
+hello.setState({ name: "Angel" });
+```
+
+Al ejecutarse esta sentencia podremos ver que el texto de nuestro componente cambia de `Hello World!!` a `Hello Angel`.
+
+También podemos ver lo que pasa al añadir una llave que no existe en el estado:
+
+```javascript
+hello.setState({ 
+  name: "Reactivity", //El texto del componente cambia a "Hello Reactivity"
+  test: "This should be ignored",
+});
+console.log(hello.state); //Expected { name: "Reactivity" }
+```
