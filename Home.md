@@ -84,8 +84,8 @@ También podemos ver lo que pasa al añadir una llave que no existe en el estado
 
 ```javascript
 hello.setState({ 
-  name: "Reactivity", //El texto del componente cambia a "Hello Reactivity"
+  name: "State", //El texto del componente cambia a "Hello State"
   test: "This should be ignored",
 });
-console.log(hello.state); //Expected { name: "Reactivity" }
+console.log(hello.state); //Expected { name: "State" }
 ```
