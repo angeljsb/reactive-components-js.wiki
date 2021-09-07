@@ -100,3 +100,8 @@ const HelloWorld = Reactive.createComponent({
   initialState: { name: "World!!" } // <- La clave está en esta linea
 });
 ```
+
+Por lo tanto, cada componente de tipo HelloWorld tendrá un state con una única llave llamada "name"
+
+## Añadir eventos
+
