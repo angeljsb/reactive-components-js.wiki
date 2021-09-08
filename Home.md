@@ -1,5 +1,3 @@
-Welcome to the reactive-components-js wiki!
-
 ## Reactividad
 
 La programación reactiva es un paradigma de programación que se ocupa de los flujos de datos y la propagación de cambios en las vistas. Este paradigma se basa en la capacidad de los "Componentes" para reaccionar a los cambios en los datos.
@@ -105,3 +103,34 @@ Por lo tanto, cada componente de tipo HelloWorld tendrá un state con una única
 
 ## Añadir eventos
 
+Una de las cosas más complicadas con las que podemos lidiar a la hora de implementar la reactividad en javascript vanilla es la escucha de eventos. Esto de debe a que, al cambiar constantemente la vista, los escucha de eventos que son añadidos a un elemento pueden perderse en cualquier momento. Debido a esto, ejecutar sentencias como `myComponent.element.addEventListener(type, listener)` o `myComponent.get().addEventListener(type, listener)` son una mala práctica.
+
+Con esto en mente, la librería Reactive Components provee metodologías que permiten añadir a los componentes agentes de escucha que no se perderán en los siguientes renderizados. La primera de ellas es añadir los agentes de escucha en la definición del componente como uno de los parametros de configuración de `Reactive.createComponent()`.
+
+Para ejemplificar, vamos a crear un componente similar al anterior ejemplo pero al cual se le pueda cambiar el nombre con un input.
+
+```javascript
+const html = Reactive.fromHTML;
+const template = (component) => {
+  const { name } = component.state;
+  return html(`<div>
+    <input type="text" class="name-input" value="${name}" >
+    <button class="name-button">Hello ${name}</button>
+  </div>`);
+};
+
+const ButtonHello = Reactive.createComponent({
+  template,
+  initialState: { name: "World!!" },
+  events: [{
+    type: "click",
+    listener: function(e) {
+      const newName = e.target.previousElementSibling.value;
+      this.setState({ name: newName });
+    },
+    selector: ".name-button",
+  }]
+});
+
+const button = new ButtonHello();
+```
