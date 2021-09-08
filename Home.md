@@ -119,18 +119,58 @@ const template = (component) => {
   </div>`);
 };
 
-const ButtonHello = Reactive.createComponent({
+const InputHello = Reactive.createComponent({
   template,
   initialState: { name: "World!!" },
   events: [{
-    type: "click",
+    type: "change",
     listener: function(e) {
-      const newName = e.target.previousElementSibling.value;
+      const newName = e.target.value;
       this.setState({ name: newName });
     },
-    selector: ".name-button",
-  }]
+    selector: ".name-input",
+  }],
 });
-
-const button = new ButtonHello();
 ```
+
+Podemos ver que ahora el objeto de configuración que pasamos a createComponent tiene una propiedad "events" la cual recibe un ***arreglo de objetos*** con los agentes de escucha que se vayan a añadir.
+
+Los objetos que se pasan en este arreglo pueden tener tres propiedades:
+- type: El tipo de evento. Acepta los mismos que la función EventTarget.addEventListener
+- listener: Una función que se ejecutará al activarse el evento. Y recibe el evento como parametro
+- selector[opcional]: Un selector que indicará cuál elemento del componente debe activar el evento. Si no se pasa uno, se añade el evento al elemento raíz del componente (Es decir, al elemento html que es devuelto por la función template)
+
+Sabiendo esto, podemos ver que en el ejemplo creamos un tipo de componente InputHello, el cual contiene un input de tipo texto y un botón. Además, vemos que al input se le añade un evento de tipo "change", que cambia el estado "name" por el valor agregado en el input.
+
+Esto significa que al cambiar el texto del input, el texto en el botón también cambiará.
+
+Pero con esta manera de añadir eventos, el evento se añadirá a todas las instancias de InputHello que se cree. Esto es útil para funcionalidad que se va a compartir en todos los componentes iguales. Pero si queremos añadir un evento a un componente en especifico hay que utilizar el método `Component.addEventListener(type, listener[, selector])`.
+
+Para ejemplificar esto supongamos que estamos creando dos componente de tipo InputHello:
+
+```javascript
+const input1 = new InputHello();
+const input2 = new InputHello();
+```
+
+De este modo, ambos componentes tendrán registrado el evento. Por lo cual el nombre en el botón cambiará al cambiar el texto del input. Ambos componentes son completamente independientes entre sí, por lo que cambiar uno de los inputs solo afectará a su botón y no a los elementos del otro componente.
+
+Ahora, digamos que queremos que el segundo input(input2) reinicie el valor del estado name al dar click en el botón. Y por lo tanto, que el componente muestre el valor inicial ("World!!") tanto en el input de texto como en el botón. Pero esta vez solo queremos que lo haga el componente input2 y no el componente input1.
+
+Para ello, usaremos la función addEventListener:
+
+```javascript
+input2.addEventListener(
+  "click",
+  function (e) {
+    input2.setState({ name: "World!!" });
+  },
+  ".name-button"
+);
+```
+
+Para usar estas funciones es importante que sepas que los agentes de escucha pasados por el primer método se ejecutan en el contexto de su componente, por lo cual es posible acceder al componente a través de this. Sin embargo, si se añade por el segundo método esto no sucede.
+
+## Componentes dentro de componentes
+
+Muchas veces nos vamos a topar con componentes que están conformado por un grupo de componentes más específicos o sub-componentes. 
