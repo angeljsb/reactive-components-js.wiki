@@ -15,7 +15,7 @@ Una plantilla es una función que crea la vista dependiendo del estado actual.
 const html = Reactive.fromHTML;
 function template(component){
   const { name } = component.state;
-  return html(`<div>Hello ${name}</div>`);
+  return html(`<div class="hello-world">Hello ${name}</div>`);
 }
 ```
 
@@ -113,9 +113,9 @@ Para ejemplificar, vamos a crear un componente similar al anterior ejemplo pero 
 const html = Reactive.fromHTML;
 const template = (component) => {
   const { name } = component.state;
-  return html(`<div>
-    <input type="text" class="name-input" value="${name}" >
-    <button class="name-button">Hello ${name}</button>
+  return html(`<div class="input-hello">
+    <input type="text" class="input-hello__input" value="${name}" >
+    <button class="input-hello__button">Hello ${name}</button>
   </div>`);
 };
 
@@ -194,7 +194,7 @@ const BetterHello = Reactive.createComponent({
     const input = component.input.get(); //Obtenemos el elemento html del componente input
     const hello = component.hello.get(); //Obtenemos el elemento html del componente hello
 
-    return create("div", {}, [input, hello]); //Creamos un divider que contenga ambos subcomponentes
+    return create("div", { className: "better-hello" }, [input, hello]); //Creamos un divider que contenga ambos subcomponentes
   }
 });
 ```
