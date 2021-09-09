@@ -260,7 +260,7 @@ const InputHello = Reactive.createComponent({
     return html(`<div class="input-hello">
       <input type="text" class="input-hello__input" value="${name}" >
       <button class="input-hello__button">Reset</button>
-    </div>`);
+    </div>`); // Cambiamos el texto del botón a "Reset" para que sea más acorde a su nueva función
   }
 });
 ```
