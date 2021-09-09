@@ -173,4 +173,4 @@ Para usar estas funciones es importante que sepas que los agentes de escucha pas
 
 ## Componentes dentro de componentes
 
-Muchas veces nos vamos a topar con componentes que están conformados por un grupo de componentes más específicos o sub-componentes. Pero para hacer esto requerimos que los sub-componentes existan en el contexto del componente padre y que puedan ser instanciados nuevos sub-componentes al instanciar un componente padre.
+Muchas veces nos vamos a topar con componentes que están conformados por un grupo de componentes más específicos o sub-componentes. A la hora de implementar esto nos vamos a encontrar con que requerimos que los sub-componentes existan en el contexto del componente padre y que puedan ser instanciados nuevos sub-componentes al instanciar un componente padre.
