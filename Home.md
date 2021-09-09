@@ -128,7 +128,7 @@ const InputHello = Reactive.createComponent({
       const newName = e.target.value;
       this.setState({ name: newName });
     },
-    selector: ".name-input",
+    selector: ".input-hello__input",
   }],
 });
 ```
@@ -165,7 +165,7 @@ input2.addEventListener(
   function (e) {
     input2.setState({ name: "World!!" });
   },
-  ".name-button"
+  ".input-hello__button"
 );
 ```
 
