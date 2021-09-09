@@ -175,18 +175,27 @@ Para usar estas funciones es importante que sepas que los agentes de escucha pas
 
 Muchas veces nos vamos a topar con componentes que están conformados por un grupo de componentes más específicos o sub-componentes. A la hora de implementar esto nos vamos a encontrar con que requerimos que los sub-componentes existan en el contexto del componente padre y que puedan ser instanciados nuevos sub-componentes al instanciar un componente padre.
 
-Para añadir definiciones a un tipo de componente, usamos la propiedad de configuración `definitions` de la siguiente manera:
+Para añadir definiciones a un tipo de componente, usamos la propiedad de configuración `definitions`.
+
+La propiedad definitions puede contener una función. Dicha función se ejecutará en el contexto del componente al instanciarlo, por lo cuál se puede acceder al componente a través de la keyword "this" y por ende leer o escribir propiedades del componente. 
+De este modo, la función template del componente podrá acceder a los subcomponentes definidos a través del parametro "component" que recibe.
+
+Para expresar esto en un ejemplo, vamos a juntar los dos componentes de los ejemplos anteriores en un componente padre:
 
 ```javascript
-const MyComponent = Reactive.createComponent({
-  template,
-  definitions: function() {
-    this.subcomponent1 = new MySubcomponent();
-    this.subcomponent2 = new MySubcomponent();
+const create = Reactive.createElement; //Función proveida por la librería para crear elementos html
+
+const BetterHello = Reactive.createComponent({
+  definitions: function () {
+    this.input = new InputHello(); //Definimos nuestro subcomponente input
+    this.hello = new HelloWorld(); //Definimos nuestro subcomponente hello
+  },
+  template: function (component) {
+    const input = component.input.get(); //Obtenemos el elemento html del componente input
+    const hello = component.hello.get(); //Obtenemos el elemento html del componente hello
+
+    return create("div", {}, [input, hello]); //Creamos un divider que contenga ambos subcomponentes
   }
 });
 ```
 
-Como se puede apreciar, la propiedad definitions puede contener una función. Dicha función se ejecutará en el contexto del componente al instanciarlo, por lo cuál se puede acceder al componente a través de la keyword "this" y por ende leer o escribir propiedades del componente. 
-
-De este modo, la función template del componente podrá acceder a los subcomponentes definidos a través de la propiedad "component.subcomponent1" y "component.subcomponent2".
