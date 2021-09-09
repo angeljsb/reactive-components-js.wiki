@@ -255,7 +255,7 @@ const HelloWorld = Reactive.createComponent({
 });
 
 const InputHello = Reactive.createComponent({
-  template: (component) => {
+  template: function (component) {
     const name = component.props.name || "World!!";
     return html(`<div class="input-hello">
       <input type="text" class="input-hello__input" value="${name}" >
