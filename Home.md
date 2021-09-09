@@ -183,7 +183,7 @@ De este modo, la función template del componente podrá acceder a los subcompon
 Para expresar esto en un ejemplo, vamos a juntar los dos componentes de los ejemplos anteriores en un componente padre:
 
 ```javascript
-const create = Reactive.createElement; //Función proveida por la librería para crear elementos html
+const create = Reactive.createElement; //Función para crear elementos html
 
 const BetterHello = Reactive.createComponent({
   definitions: function () {
@@ -199,3 +199,37 @@ const BetterHello = Reactive.createComponent({
 });
 ```
 
+Con esto, podemos instanciar nuestro componente BetterHello el cual, al añadirlo al DOM, mostrará ambos subcomponentes uno encima del otro. 
+
+Como podemos ver, definitions y template son ambos funciones que se ejecutan en el contexto del componente. La diferencia entre ellas radica en que definitions solo se ejecutará una vez (Al instanciar el componente) mientras que template se ejecutará un número indefinido de veces, siempre que haya que renderizar el componente.
+
+Hasta aquí todo funciona, si se ejecuta esto y se añade el componente al DOM podremos ver los dos componentes que hemos creado anteriormente. Pero ambos componentes siguen sin comunicarse entre sí. Es decir, ambos estados serán independientes y modificar un subcomponente no afectará al otro. 
+
+Ahora, supongamos que queremos que al cambiar el texto en el input, queremos que eso sea lo que se muestra en el componente hello. Esto hay dos maneras de hacerlo:
+1. Con eventos de estado
+2. Con props
+
+### Eventos de estado
+
+Cuando tenemos una instancia de un componente reactivo, nos es posible escuchar desde fuera los cambios en su estado. Esto se hace a través de la función `Component.onChangeState(key, listener)` la cual recibe dos parametros obligatorios:
+- key: Un string con el nombre del estado que se desea escuchar
+- listener: Una función que se ejecutará al cambiar dicho estado
+
+También existe una función `Component.onChangeAny(listener)` la cual recibe únicamente el listener y se ejecuta al cambiar cualquiera de los estados del componente. El listener de onChangeAny recibe como primer parametro un arreglo con los nombres de las propiedades que cambiaron en el estado para provocar que se ejecutara el evento.
+
+En este caso, vamos a usar la primra para escuchar el estado "name" de nuestro componente input y al cambiar este, actualizar el estado "name" del componente hello. En la práctica puede hacerse así
+
+```javascript
+const BetterHello = Reactive.createComponent({
+  definitions: function () {
+    this.input = new InputHello(); //Definimos nuestro subcomponente input
+    this.hello = new HelloWorld(); //Definimos nuestro subcomponente hello
+    this.input.onChangeState("name", () => {
+      this.hello.setState({ name: this.input.state.name });
+    });
+  },
+  template: function (component) { /* Igual que en el fragmento anterior */ }
+});
+```
+
+Y listo, podremos apreciar que cada vez que cambiemos el input. El texto abajo de él cambiará también.
