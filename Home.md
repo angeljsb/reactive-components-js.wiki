@@ -242,4 +242,25 @@ Los componentes normalmente recibirán las props a través del primer parametro 
 
 El valor de las props puede ser accedido por la función template a traves de su parametro component, con la sentencia `component.props`.
 
-Entonces, ya que ahora nuestros componentes
+Entonces, ya que ahora nuestros componentes `HelloWorld` e `InputHello` serán subcomponentes tenemos que modificarlos para que en lugar de guardar un nombre en el estado lo reciban a través de las props. Eso lo podemos lograr de la siguiente manera:
+
+```javascript
+const html = Reactive.fromHTML;
+
+const HelloWorld = Reactive.createComponent({
+  template: function (component) {
+    const name = component.props.name || "World!!";
+    return html(`<div class="hello-world">Hello ${name}</div>`);
+  }
+});
+
+const InputHello = Reactive.createComponent({
+  template: (component) => {
+    const name = component.props.name || "World!!";
+    return html(`<div class="input-hello">
+      <input type="text" class="input-hello__input" value="${name}" >
+      <button class="input-hello__button">Reset</button>
+    </div>`);
+  }
+});
+```
