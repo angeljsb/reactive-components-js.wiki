@@ -174,3 +174,19 @@ Para usar estas funciones es importante que sepas que los agentes de escucha pas
 ## Componentes dentro de componentes
 
 Muchas veces nos vamos a topar con componentes que están conformados por un grupo de componentes más específicos o sub-componentes. A la hora de implementar esto nos vamos a encontrar con que requerimos que los sub-componentes existan en el contexto del componente padre y que puedan ser instanciados nuevos sub-componentes al instanciar un componente padre.
+
+Para añadir definiciones a un tipo de componente, usamos la propiedad de configuración `definitions` de la siguiente manera:
+
+```javascript
+const MyComponent = Reactive.createComponent({
+  template,
+  definitions: function() {
+    this.subcomponent1 = new MySubcomponent();
+    this.subcomponent2 = new MySubcomponent();
+  }
+});
+```
+
+Como se puede apreciar, la propiedad definitions puede contener una función. Dicha función se ejecutará en el contexto del componente al instanciarlo, por lo cuál se puede acceder al componente a través de la keyword "this" y por ende leer o escribir propiedades del componente. 
+
+De este modo, la función template del componente podrá acceder a los subcomponentes definidos a través de la propiedad "component.subcomponent1" y "component.subcomponent2".
