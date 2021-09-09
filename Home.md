@@ -233,3 +233,13 @@ const BetterHello = Reactive.createComponent({
 ```
 
 Y listo, podremos apreciar que cada vez que cambiemos el input. El texto abajo de él cambiará también.
+
+### Uso de props
+
+Las porps son datos que el componente puede recibir desde un ambiente externo (Dígase su componente padre o la función que lo inserta al DOM). Al igual que el state, las props condicionan el renderizado del componente, la diferencia es que el state es interno del componente e independiente de todo los demás mientras que las props vienen del exterior.
+
+Los componentes normalmente recibirán las props a través del primer parametro de la función `Component.get([props])`. Sí, aquella que hemos usado todo este tiempo para agregar el componente al DOM y a la que no hemos estado pasando ningún parametro.
+
+El valor de las props puede ser accedido por la función template a traves de su parametro component, con la sentencia `component.props`.
+
+Entonces, ya que ahora nuestros componentes
