@@ -264,3 +264,39 @@ const InputHello = Reactive.createComponent({
   }
 });
 ```
+
+Luego, necesitamos que la propiedad name sea contenida en el estado de nuestro componente padre y que este lo comparta con sus subcomponentes. Eso lo hacemos de la siguiente manera:
+
+```javascript
+const BetterHello = Reactive.createComponent({
+  initialState: { name: "World!!" },
+  definitions: function () {
+    this.input = new InputHello(); //Definimos nuestro subcomponente input
+    this.hello = new HelloWorld(); //Definimos nuestro subcomponente hello
+    this.input.addEventListener(
+      "change",
+      (e) => {
+        this.setState({ name: e.target.value });
+      },
+      ".input-hello__input"
+    );
+    this.input.addEventListener(
+      "click",
+      (e) => {
+        this.setState({ name: "World!!" });
+      },
+      ".input-hello__button"
+    );
+  },
+  template: function (component) {
+    const input = component.input.get({ name: component.state.name });
+    const hello = component.hello.get({ name: component.state.name });
+
+    return create("div", { className: "better-hello" }, [input, hello]);
+  }
+});
+```
+
+Podemos ver que este objeto tiene un estado inicial `{ name: "World!!" }` y que en definitions se añaden dos agentes de escucha a `this.input`. Uno al campo de texto que cambia el estado del componente por el proveído por el usuario y otro al botón, que reinicia el valor del estado name a "World!!"
+
+Podemos ver que en este pequeño componente aplicamos casi todos los conceptos que hemos visto durante este tutorial.
