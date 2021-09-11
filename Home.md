@@ -64,6 +64,8 @@ window.addEventListener("DOMContentLoaded", (e) => {
 
 Suponiendo que hay un elemento del DOM con el id "hello-container", la vista de nuestro componente reactivo aparecerá dentro de ella
 
+Este componente y todos los que haremos en esta guía están en [este sandbox](https://codesandbox.io/embed/prueba-wiki-reactive-components-d99gb?fontsize=14&hidenavigation=1&theme=dark)
+
 ## El estado
 
 El estado es, seguramente, la propiedad más importante de un componente reactivo. Es aquella que define cómo se va a ver e incluso cómo se va a comportar.
@@ -183,6 +185,8 @@ input2.addEventListener(
 
 Con esto, al hacer click en el botón del componente (input2), su estado se reiniciará y volverá a tener en el estado el name "World!!"
 
+Ambos componentes están ubicados en la segunda pestaña de [nuestro sandbox](https://codesandbox.io/embed/prueba-wiki-reactive-components-d99gb?fontsize=14&hidenavigation=1&theme=dark)
+
 ## Componentes dentro de componentes
 
 Muchas veces nos vamos a topar con componentes que están conformados por un grupo de componentes más específicos o sub-componentes. A la hora de implementar esto nos vamos a encontrar con que requerimos que los sub-componentes existan en el contexto del componente padre y que puedan ser instanciados nuevos sub-componentes al instanciar un componente padre.
@@ -244,7 +248,7 @@ const BetterHello = Reactive.createComponent({
 });
 ```
 
-Y listo, podremos apreciar que cada vez que cambiemos el input. El texto abajo de él cambiará también.
+Y listo, en la trcera pestaña del [sandbox](https://codesandbox.io/embed/prueba-wiki-reactive-components-d99gb?fontsize=14&hidenavigation=1&theme=dark) podremos apreciar que cada vez que cambiemos el input. El texto abajo de él cambiará también.
 
 ### Uso de props
 
@@ -313,4 +317,4 @@ Podemos ver que este objeto tiene un estado inicial `{ name: "World!!" }` y que 
 
 Podemos ver que en este pequeño componente aplicamos casi todos los conceptos que hemos visto durante este tutorial. 
 
-Todos los componentes creados pueden verse en [este sandbox](https://codesandbox.io/embed/prueba-wiki-reactive-components-d99gb?fontsize=14&hidenavigation=1&theme=dark)
+Como siempre, el componente resultante se puede ver en [el sandbox](https://codesandbox.io/embed/prueba-wiki-reactive-components-d99gb?fontsize=14&hidenavigation=1&theme=dark), ubicado en la pestaña final.
