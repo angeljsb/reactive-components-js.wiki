@@ -3,7 +3,7 @@
 Descarga la carpeta del último release disponible y añádelo a tu proyecto. Desde el html puedes importarlo con una etiqueta script
 
 ```html
-<script src="/path/to/reactive-component.js"></script>
+<script src="/path/to/reactive.js"></script>
 ```
 
 Con eso, toda la funcionalidad de la librería estará guardada en nuestro namespace `Reactive`.
