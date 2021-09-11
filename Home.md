@@ -1,3 +1,13 @@
+## Instalación
+
+Descarga la carpeta del último release disponible y añádelo a tu proyecto. Desde el html puedes importarlo con una etiqueta script
+
+```html
+<script src="/path/to/reactive-component.js"></script>
+```
+
+Con eso, toda la funcionalidad de la librería estará guardada en nuestro namespace `Reactive`.
+
 ## Reactividad
 
 La programación reactiva es un paradigma de programación que se ocupa de los flujos de datos y la propagación de cambios en las vistas. Este paradigma se basa en la capacidad de los "Componentes" para reaccionar a los cambios en los datos.
@@ -10,6 +20,8 @@ La implementación de los llamados "Componentes reactivos" se basa en la presenc
 
 La librería Reactive Components te permite crear componentes reactivos a partir de "Plantillas". 
 Una plantilla es una función que crea la vista dependiendo del estado actual.
+
+En el siguiente ejemplo crearemos una plantilla de un componente que muestra una etiqueta div con un texto dentro.
 
 ```javascript
 const html = Reactive.fromHTML;
@@ -105,7 +117,7 @@ Por lo tanto, cada componente de tipo HelloWorld tendrá un state con una única
 
 Una de las cosas más complicadas con las que podemos lidiar a la hora de implementar la reactividad en javascript vanilla es la escucha de eventos. Esto de debe a que, al cambiar constantemente la vista, los escucha de eventos que son añadidos a un elemento pueden perderse en cualquier momento. Debido a esto, ejecutar sentencias como `myComponent.element.addEventListener(type, listener)` o `myComponent.get().addEventListener(type, listener)` son una mala práctica.
 
-Con esto en mente, la librería Reactive Components provee metodologías que permiten añadir a los componentes agentes de escucha que no se perderán en los siguientes renderizados. La primera de ellas es añadir los agentes de escucha en la definición del componente como uno de los parametros de configuración de `Reactive.createComponent()`.
+Con esto en mente, la librería Reactive Components provee metodologías que permiten añadir a los componentes agentes de escucha que no se perderán en los siguientes renderizados. La primera de ellas es añadir los agentes de escucha en la definición del componente como uno de los parámetros de configuración de `Reactive.createComponent()`.
 
 Para ejemplificar, vamos a crear un componente similar al anterior ejemplo pero al cual se le pueda cambiar el nombre con un input.
 
@@ -146,7 +158,7 @@ Esto significa que al cambiar el texto del input, el texto en el botón también
 
 Pero con esta manera de añadir eventos, el evento se añadirá a todas las instancias de InputHello que se cree. Esto es útil para funcionalidad que se va a compartir en todos los componentes iguales. Pero si queremos añadir un evento a un componente en especifico hay que utilizar el método `Component.addEventListener(type, listener[, selector])`.
 
-Para ejemplificar esto supongamos que estamos creando dos componente de tipo InputHello:
+Para ejemplificar esto supongamos que estamos creando dos componentes de tipo InputHello:
 
 ```javascript
 const input1 = new InputHello();
@@ -169,7 +181,7 @@ input2.addEventListener(
 );
 ```
 
-Para usar estas funciones es importante que sepas que los agentes de escucha pasados por el primer método se ejecutan en el contexto de su componente, por lo cual es posible acceder al componente a través de this. Sin embargo, si se añade por el segundo método esto no sucede.
+Con esto, al hacer click en el botón del componente (input2), su estado se reiniciará y volverá a tener en el estado el name "World!!"
 
 ## Componentes dentro de componentes
 
@@ -178,7 +190,7 @@ Muchas veces nos vamos a topar con componentes que están conformados por un gru
 Para añadir definiciones a un tipo de componente, usamos la propiedad de configuración `definitions`.
 
 La propiedad definitions puede contener una función. Dicha función se ejecutará en el contexto del componente al instanciarlo, por lo cuál se puede acceder al componente a través de la keyword "this" y por ende leer o escribir propiedades del componente. 
-De este modo, la función template del componente podrá acceder a los subcomponentes definidos a través del parametro "component" que recibe.
+De este modo, la función template del componente podrá acceder a los subcomponentes definidos a través del parámetro "component" que recibe.
 
 Para expresar esto en un ejemplo, vamos a juntar los dos componentes de los ejemplos anteriores en un componente padre:
 
@@ -205,19 +217,19 @@ Como podemos ver, definitions y template son ambos funciones que se ejecutan en 
 
 Hasta aquí todo funciona, si se ejecuta esto y se añade el componente al DOM podremos ver los dos componentes que hemos creado anteriormente. Pero ambos componentes siguen sin comunicarse entre sí. Es decir, ambos estados serán independientes y modificar un subcomponente no afectará al otro. 
 
-Ahora, supongamos que queremos que al cambiar el texto en el input, queremos que eso sea lo que se muestra en el componente hello. Esto hay dos maneras de hacerlo:
+Ahora, supongamos que queremos que al cambiar el texto en el input su valor se muestre en el componente hello. Esto hay dos maneras de hacerlo:
 1. Con eventos de estado
 2. Con props
 
 ### Eventos de estado
 
-Cuando tenemos una instancia de un componente reactivo, nos es posible escuchar desde fuera los cambios en su estado. Esto se hace a través de la función `Component.onChangeState(key, listener)` la cual recibe dos parametros obligatorios:
+Cuando tenemos una instancia de un componente reactivo, nos es posible escuchar desde fuera los cambios en su estado. Esto se hace a través de la función `Component.onChangeState(key, listener)` la cual recibe dos parámetros obligatorios:
 - key: Un string con el nombre del estado que se desea escuchar
 - listener: Una función que se ejecutará al cambiar dicho estado
 
-También existe una función `Component.onChangeAny(listener)` la cual recibe únicamente el listener y se ejecuta al cambiar cualquiera de los estados del componente. El listener de onChangeAny recibe como primer parametro un arreglo con los nombres de las propiedades que cambiaron en el estado para provocar que se ejecutara el evento.
+También existe una función `Component.onChangeAny(listener)` la cual recibe únicamente el listener y se ejecuta al cambiar cualquiera de los estados del componente. El listener de onChangeAny recibe como primer parámetro un arreglo con los nombres de las propiedades que cambiaron en el estado para provocar que se ejecutara el evento.
 
-En este caso, vamos a usar la primra para escuchar el estado "name" de nuestro componente input y al cambiar este, actualizar el estado "name" del componente hello. En la práctica puede hacerse así
+En este caso, vamos a usar la primera de estas funciones para escuchar el estado "name" de nuestro componente input y al cambiar este, actualizar el estado "name" del componente hello. En la práctica puede hacerse así
 
 ```javascript
 const BetterHello = Reactive.createComponent({
@@ -236,11 +248,11 @@ Y listo, podremos apreciar que cada vez que cambiemos el input. El texto abajo d
 
 ### Uso de props
 
-Las porps son datos que el componente puede recibir desde un ambiente externo (Dígase su componente padre o la función que lo inserta al DOM). Al igual que el state, las props condicionan el renderizado del componente, la diferencia es que el state es interno del componente e independiente de todo los demás mientras que las props vienen del exterior.
+Las props son datos que el componente puede recibir desde un ambiente externo (Dígase su componente padre o la función que lo inserta al DOM). Al igual que el state, las props condicionan el renderizado del componente, la diferencia es que el state es interno del componente e independiente de todo los demás mientras que las props vienen del exterior.
 
-Los componentes normalmente recibirán las props a través del primer parametro de la función `Component.get([props])`. Sí, aquella que hemos usado todo este tiempo para agregar el componente al DOM y a la que no hemos estado pasando ningún parametro.
+Los componentes normalmente recibirán las props a través del primer parametro de la función `Component.get([props])`. Sí, aquella que hemos usado todo este tiempo para agregar el componente al DOM y a la que no hemos estado pasando ningún parámetro.
 
-El valor de las props puede ser accedido por la función template a traves de su parametro component, con la sentencia `component.props`.
+El valor de las props puede ser accedido por la función template a través de su parámetro component, con la sentencia `component.props`.
 
 Entonces, ya que ahora nuestros componentes `HelloWorld` e `InputHello` serán subcomponentes tenemos que modificarlos para que en lugar de guardar un nombre en el estado lo reciban a través de las props. Eso lo podemos lograr de la siguiente manera:
 
@@ -301,4 +313,4 @@ Podemos ver que este objeto tiene un estado inicial `{ name: "World!!" }` y que 
 
 Podemos ver que en este pequeño componente aplicamos casi todos los conceptos que hemos visto durante este tutorial. 
 
-Todos los componentes creados pueden verse en [este sandbox](https://codesandbox.io/embed/prueba-wiki-reactive-components-d99gb?fontsize=14&hidenavigation=1&theme=dark)!!!
+Todos los componentes creados pueden verse en [este sandbox](https://codesandbox.io/embed/prueba-wiki-reactive-components-d99gb?fontsize=14&hidenavigation=1&theme=dark)
