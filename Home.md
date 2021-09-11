@@ -299,4 +299,6 @@ const BetterHello = Reactive.createComponent({
 
 Podemos ver que este objeto tiene un estado inicial `{ name: "World!!" }` y que en definitions se añaden dos agentes de escucha a `this.input`. Uno al campo de texto que cambia el estado del componente por el proveído por el usuario y otro al botón, que reinicia el valor del estado name a "World!!"
 
-Podemos ver que en este pequeño componente aplicamos casi todos los conceptos que hemos visto durante este tutorial. Todos los componentes creados pueden verse en [este sandbox](https://codesandbox.io/s/d99gb?file=/js/index.js)
+Podemos ver que en este pequeño componente aplicamos casi todos los conceptos que hemos visto durante este tutorial. 
+
+Todos los componentes creados pueden verse en [este sandbox](https://codesandbox.io/s/d99gb?file=/js/index.js)!!!
