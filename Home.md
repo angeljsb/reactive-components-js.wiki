@@ -301,4 +301,4 @@ Podemos ver que este objeto tiene un estado inicial `{ name: "World!!" }` y que 
 
 Podemos ver que en este pequeño componente aplicamos casi todos los conceptos que hemos visto durante este tutorial. 
 
-Todos los componentes creados pueden verse en [este sandbox](https://codesandbox.io/s/d99gb?file=/js/index.js)!!!
+Todos los componentes creados pueden verse en [este sandbox](https://codesandbox.io/embed/prueba-wiki-reactive-components-d99gb?fontsize=14&hidenavigation=1&theme=dark)!!!
